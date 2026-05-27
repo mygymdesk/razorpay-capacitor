@@ -7,7 +7,14 @@ ext {
 buildscript {
     repositories {
         google()
-        jcenter()
+        // MGD patch (2026-05-27): jcenter() was removed from Gradle 8+ — its
+        // method no longer exists in the DSL, so any Gradle sync in a consumer
+        // project on AGP 8.x / Gradle 8.x fails with "Could not find method
+        // jcenter() for arguments []". The outer `repositories` block below
+        // already uses google() + mavenCentral() correctly; mirroring that
+        // here. No transitive impact: nothing in the buildscript classpath
+        // (com.android.tools.build:gradle:8.2.1) ships from jcenter anyway.
+        mavenCentral()
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.2.1'
